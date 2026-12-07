@@ -1,0 +1,104 @@
+﻿
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MinecraftProfile.MainWindow"
+        Title="Minecraft Profile"
+        Width="900"
+        Height="600"
+        MinWidth="700"
+        MinHeight="500"
+        Background="{StaticResource DirtBrown}">
+
+    <Grid RowDefinitions="Auto,*"
+          Margin="12">
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{StaticResource StonePanel}"
+                BorderBrush="{StaticResource StoneDark}"
+                BorderThickness="3"
+                Padding="18">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <StackPanel Spacing="5">
+                    <TextBlock Text="MINECRAFT PROFILE"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="Your Minecraft account"
+                               FontSize="11"
+                               Foreground="{StaticResource MinecraftGray}"/>
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Background="{StaticResource StoneDark}"
+                        BorderBrush="{StaticResource StoneLight}"
+                        BorderThickness="2"
+                        Padding="10,6"
+                        VerticalAlignment="Center">
+
+                    <TextBlock x:Name="StatusText"
+                               Text="NOT SIGNED IN"
+                               FontSize="10"
+                               Foreground="{StaticResource MinecraftGray}"/>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- Main content -->
+        <Grid Grid.Row="1"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+
+            <Border Background="{StaticResource StonePanel}"
+                    BorderBrush="{StaticResource StoneDark}"
+                    BorderThickness="4"
+                    Padding="36">
+
+                <StackPanel HorizontalAlignment="Center"
+                            Spacing="18">
+
+                    <!-- Player avatar placeholder -->
+                    <Border Width="120"
+                            Height="120"
+                            Background="{StaticResource StoneDark}"
+                            BorderBrush="{StaticResource StoneLight}"
+                            BorderThickness="4">
+
+                        <TextBlock Text="?"
+                                   FontSize="52"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock x:Name="WelcomeText"
+                               Text="WELCOME!"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="DescriptionText"
+                               Text="Sign in with your Minecraft account to get started."
+                               FontSize="10"
+                               Foreground="{StaticResource MinecraftGray}"
+                               HorizontalAlignment="Center"
+                               TextWrapping="Wrap"
+                               MaxWidth="340"
+                               TextAlignment="Center"/>
+
+                    <Button x:Name="SignInButton"
+                        Content="SIGN IN WITH MICROSOFT"
+                        Background="{StaticResource GrassGreen}"
+                        BorderBrush="{StaticResource GrassDark}"
+                        Padding="20,12"
+                        HorizontalAlignment="Center"
+                        Click="SignInButton_Click"/>
+
+                </StackPanel>
+            </Border>
+        </Grid>
+
+    </Grid>
+</Window>

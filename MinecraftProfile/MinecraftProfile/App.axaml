@@ -1,0 +1,61 @@
+﻿
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MinecraftProfile.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <SolidColorBrush x:Key="StoneBackground" Color="#373737"/>
+        <SolidColorBrush x:Key="StonePanel" Color="#555555"/>
+        <SolidColorBrush x:Key="StoneLight" Color="#777777"/>
+        <SolidColorBrush x:Key="StoneDark" Color="#252525"/>
+
+        <SolidColorBrush x:Key="DirtBrown" Color="#654321"/>
+        <SolidColorBrush x:Key="GrassGreen" Color="#5B9A32"/>
+        <SolidColorBrush x:Key="GrassDark" Color="#35651F"/>
+
+        <SolidColorBrush x:Key="MinecraftWhite" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="MinecraftGray" Color="#AAAAAA"/>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- Global font -->
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily"
+                    Value="avares://MinecraftProfile/Assets/Fonts/Minecraftia-Regular.ttf#Minecraftia"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource MinecraftWhite}"/>
+        </Style>
+
+        <!-- Minecraft buttons -->
+        <Style Selector="Button">
+            <Setter Property="FontFamily"
+                    Value="avares://MinecraftProfile/Assets/Fonts/Minecraftia-Regular.ttf#Minecraftia"/>
+            <Setter Property="Background"
+                    Value="{StaticResource StonePanel}"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource MinecraftWhite}"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource StoneDark}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Button hover -->
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background"
+                    Value="{StaticResource StoneLight}"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource MinecraftWhite}"/>
+        </Style>
+
+        <!-- Button pressed -->
+        <Style Selector="Button:pressed">
+            <Setter Property="Background"
+                    Value="{StaticResource StoneDark}"/>
+        </Style>
+    </Application.Styles>
+</Application>
