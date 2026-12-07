@@ -16,23 +16,4 @@ The project is currently in early development.
 - Retrieve Minecraft username and UUID
 - Display Minecraft player skin and profile image
 
-## Current Development Status
 
-The Microsoft authentication and Xbox Live authentication stages have been implemented.
-
-Minecraft Services integration is currently awaiting AppID approval. Profile retrieval and the user interface are still under development.
-
-## Technologies
-
-- C#
-- .NET 10
-- Avalonia UI
-- Microsoft Authentication Library (MSAL)
-- Minecraft Services API
-- Xbox Live Authentication API
-
-## Disclaimer
-
-JeemerProfiles is an independent project and is not affiliated with, endorsed by or associated with Mojang Studios or Microsoft.
-
-Microsoft and Minecraft are trademarks of their respective owners.
