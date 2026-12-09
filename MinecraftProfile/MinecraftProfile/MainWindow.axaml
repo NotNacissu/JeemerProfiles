@@ -60,17 +60,22 @@
                 <StackPanel HorizontalAlignment="Center"
                             Spacing="18">
 
-                    <!-- Player avatar placeholder -->
+                    <!-- Player avatar -->
                     <Border Width="120"
                             Height="120"
                             Background="{StaticResource StoneDark}"
                             BorderBrush="{StaticResource StoneLight}"
                             BorderThickness="4">
 
-                        <TextBlock Text="?"
-                                   FontSize="52"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
+                        <Grid>
+                            <Image x:Name="PlayerFace"
+                                   Stretch="Fill"
+                                   RenderOptions.BitmapInterpolationMode="None"/>
+
+                            <Image x:Name="PlayerHat"
+                                   Stretch="Fill"
+                                   RenderOptions.BitmapInterpolationMode="None"/>
+                        </Grid>
                     </Border>
 
                     <TextBlock x:Name="WelcomeText"

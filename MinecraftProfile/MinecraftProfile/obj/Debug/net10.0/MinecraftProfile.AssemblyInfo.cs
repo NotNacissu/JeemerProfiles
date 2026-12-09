@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MinecraftProfile")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+90ccd76c9259cccc434f2ef236a1847ace36eb5f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88753d57ae9e350dbfa8cee332d756bcbfc793c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("MinecraftProfile")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MinecraftProfile")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -3,6 +3,12 @@ using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+using Avalonia;
+using System.IO;
+using System.Net.Http;
+
 
 namespace MinecraftProfile;
 
@@ -10,6 +16,8 @@ public partial class MainWindow : Window
 {
     private readonly AuthenticationService _authenticationService = new();
     private readonly MinecraftService _minecraftService = new();
+
+    private static readonly HttpClient Http = new();
 
     public MainWindow()
     {
@@ -55,6 +63,12 @@ public partial class MainWindow : Window
             var profile =
                 await _minecraftService.GetJavaProfileAsync(minecraftToken);
 
+            //if the skin is there, display it
+            if (!string.IsNullOrEmpty(profile.SkinUrl))
+            {
+                await DisplayPlayerFaceAsync(profile.SkinUrl);
+            }
+
             // Update the interface
             WelcomeText.Text = profile.Name;
             DescriptionText.Text = $"UUID: {profile.Id}";
@@ -92,5 +106,39 @@ public partial class MainWindow : Window
         };
 
         await dialog.ShowDialog(this);
+    }
+
+
+
+    //displays minecraft player face
+
+    private async Task DisplayPlayerFaceAsync(string skinUrl)
+    {
+        byte[] skinData = await Http.GetByteArrayAsync(skinUrl);
+
+        using var stream = new MemoryStream(skinData);
+        using var bitmap = new Bitmap(stream);
+
+        var face = new RenderTargetBitmap(new PixelSize(8, 8));
+        var hat = new RenderTargetBitmap(new PixelSize(8, 8));
+
+        using (var context = face.CreateDrawingContext())
+        {
+            context.DrawImage(
+                bitmap,
+                new Rect(8, 8, 8, 8),
+                new Rect(0, 0, 8, 8));
+        }
+
+        using (var context = hat.CreateDrawingContext())
+        {
+            context.DrawImage(
+                bitmap,
+                new Rect(40, 8, 8, 8),
+                new Rect(0, 0, 8, 8));
+        }
+
+        PlayerFace.Source = face;
+        PlayerHat.Source = hat;
     }
 }
